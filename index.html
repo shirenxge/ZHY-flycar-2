@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EH216-S｜飞行汽车技术基础·作业二</title>
+<meta name="description" content="沿地面席位、通信链路、机载决策和场站四条责任线，追查无人驾驶载人任务的危险转移。"><style>* {box-sizing:border-box}
+:root{--body:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;font:1rem/1.75 var(--body);color:var(--ink);background:var(--paper)}
+body.lagoon{--ink:#13312d;--muted:#46635e;--paper:#f5faf8;--hero:#082c29;--hero2:#13483d;--line:#c4dad2;--pale:#e7f2ed;--link:#14604e;--accent:#cdffa1;--soft:#d8f0e7}
+body.violet{--ink:#22233a;--muted:#52516d;--paper:#faf9fe;--hero:#1e1934;--hero2:#3f3062;--line:#d9d2e9;--pale:#f0eafa;--link:#58418a;--accent:#ffd1a2;--soft:#ece3fa}
+body.number-2.lagoon{--accent:#ffd990}
+body.number-2.violet{--accent:#f4bcf2}
+a{color:var(--link);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #4a82cd;outline-offset:3px}
+.wrap{width:min(calc(100% - 3rem),1120px);margin-inline:auto}
+.skip{position:fixed;z-index:5;top:.5rem;left:.5rem;transform:translateY(-160%);padding:.5rem 1rem;background:white}.skip:focus{transform:none}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+.header-inner{min-height:3.8rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.brand{white-space:nowrap;text-decoration:none;font-size:.92rem;font-weight:800}
+nav{display:flex;gap:clamp(.7rem,2.3vw,1.75rem);overflow:auto}
+nav a{white-space:nowrap;font-size:.86rem;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--hero);color:white}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2.8rem,7vw,6.4rem)}
+.violet .hero{background:linear-gradient(125deg,var(--hero) 56%,var(--hero2))}
+.lagoon .hero{background:radial-gradient(ellipse at 12% 88%,var(--hero2),var(--hero) 64%)}
+.kicker{color:var(--link);font-weight:800;font-size:.83rem;letter-spacing:.09em;margin:0 0 .6rem}
+.hero .kicker{color:var(--accent)}
+.hero-model{font:700 clamp(1.5rem,3vw,2.4rem)/1.1 var(--mono);color:var(--accent);margin:1.1rem 0 .55rem;letter-spacing:-.06em}
+h1,h2,h3{line-height:1.24;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,5.3vw,4.6rem);line-height:1.18;margin:.45rem 0 1.05rem;text-wrap:balance}
+.hero-lead{font-size:clamp(1rem,1.8vw,1.15rem);color:#eef0f7;max-width:33em}
+.cta{display:inline-block;background:var(--accent);color:var(--hero);border-radius:.3rem;padding:.49rem .9rem;font-weight:750;text-decoration:none;margin-top:.3rem}
+.specs{margin:0;border:1px solid #ffffff55;border-radius:.6rem;padding:.5rem 1.15rem;background:#0002}
+.violet .specs{border-radius:0;border-width:1px 0 1px 3px;border-left-color:var(--accent)}
+.specs div{padding:.65rem .1rem;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:.6rem}
+.specs div+div{border-top:1px solid #ffffff3f}.specs dt{color:#eef0f7;font-size:.9rem;grid-column:2;grid-row:1}.specs dd{font:750 clamp(1.1rem,2.5vw,1.72rem)/1.2 var(--mono),var(--body);margin:0;color:var(--accent);grid-column:1;grid-row:1}
+.section{padding-block:clamp(2.3rem,6vw,4.9rem)}
+.band{background:var(--pale);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,3.25rem);margin:0 0 .9rem}
+h3{font-size:1.22rem;margin:1.35rem 0 .55rem}
+p{margin:0 0 .95rem}
+.section p{max-width:72em}.section p a[href^="#r"]{margin-left:.25em;font:700 .82rem var(--mono);display:inline-block}
+.cards,.flow{display:grid;gap:.8rem;margin:1.15rem 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards article,.flow div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--link);border-radius:.25rem;padding:.8rem .95rem}
+.cards h3,.cards p{margin:0 0 .35rem}.cards p:last-child{margin-bottom:0}
+.flow div{background:var(--soft);border-top:1px solid var(--line);border-left:4px solid var(--link)}
+.note,.formula{margin-block:1rem;padding:.75rem 1rem;border-left:4px solid var(--link);background:var(--soft)}
+.formula{font-family:var(--mono),var(--body);overflow-wrap:anywhere}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:.4rem;margin:1rem 0 1.4rem}table{width:100%;min-width:650px;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.62rem .82rem}th:first-child{width:20%;min-width:8rem}thead th{background:var(--soft)}tr:last-child>*{border-bottom:0}small{color:var(--muted);font-size:.86em}
+.calc{border:1px solid var(--line);border-radius:.5rem;background:white;display:grid;grid-template-columns:1fr 1fr;margin:1rem 0;overflow:hidden}
+.calc fieldset{border:0;margin:0;padding:1rem 1.1rem;min-width:0}.calc legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.calc label{display:block;font-size:.9rem;font-weight:720;margin-bottom:.58rem}.calc label b{float:right;color:var(--muted);font-weight:520}
+.calc input{display:block;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:.26rem;color:var(--ink);font:1rem var(--mono);padding:.48rem;margin-top:.2rem}
+.calc input[aria-invalid="true"]{border:2px solid #a33d35}
+.calc button{background:var(--pale);color:var(--link);font:700 .88rem var(--body);border:1px solid var(--line);border-radius:.25rem;padding:.48rem .65rem;cursor:pointer}
+.calc button:hover{background:var(--soft)}
+.calc dl{margin:0;background:var(--hero);padding:1rem 1.15rem;color:white;display:grid;gap:.6rem 1rem;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+.calc dl div{border-top:1px solid #ffffff55;padding-top:.48rem}.calc dt{font-size:.83rem;color:#e7e8f1}.calc dd{margin:0;font:750 clamp(1.25rem,3vw,1.9rem)/1.4 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.calc .message{grid-column:1/-1;font-size:.86rem;color:#e5e9f2;margin-top:.3rem}
+.biblio{padding-left:1.6rem}.biblio li{padding:.5rem .35rem;border-top:1px solid var(--line);overflow-wrap:anywhere}.biblio li:target{background:var(--soft)}footer{background:var(--hero);color:#edf1f5}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding-block:.9rem}footer a{color:var(--accent)}
+@media(max-width:690px){.wrap{width:calc(100% - 1.8rem)}.header-inner{display:block;padding:.38rem 0}.header-inner nav{margin-top:.3rem;padding-bottom:.26rem}.hero-layout,.calc,.cards,.flow{grid-template-columns:minmax(0,1fr)}.hero-layout{padding-block:2.25rem}.hero-model{margin-top:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,footer,.cta,.calc button{display:none}.wrap{width:100%}.hero,.calc dl{background:white!important;color:black}.hero *, .calc dl *{color:black!important}.section,.hero-layout{padding-block:1rem}.table-wrap{overflow:visible}table{min-width:0}tr{break-inside:avoid}}
+</style></head>
+<body class="lagoon number-2"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap header-inner"><a class="brand" href="#main">飞行汽车技术基础 / 作业二</a><nav aria-label="章节导航"><a href="#scope">边界与控制</a><a href="#hazards">危害与验证矩阵</a><a href="#stpa">STPA 与故障树</a><a href="#model">复算告警时序</a><a href="#case">运行中的安全论证</a><a href="#sources">资料</a></nav></div></header>
+<main id="main"><div class="hero"><div class="wrap hero-layout"><div><p class="kicker">亿航 · 运行控制安全</p><p class="hero-model">EH216-S</p><h1>没有机上驾驶员，谁来阻止不安全动作？</h1><p class="hero-lead">沿地面席位、通信链路、机载决策和场站四条责任线，追查无人驾驶载人任务的危险转移。</p><a class="cta" href="#model">打开交互模型</a></div><dl class="specs" aria-label="报告要点"><div><dt>整机与运行危害</dt><dd>6 类</dd></div><div><dt>指令与控制链路</dt><dd>C2</dd></div><div><dt>型号专用条件</dt><dd>SC-21-002</dd></div></dl></div></div>
+<section id="scope" class=""><div class="wrap section"><h2>边界与控制</h2><p>考察同一型号 EH216-S 的短程、已批准路线运行。边界包括机上飞控与推进、电池、指挥调度、人员、通信与定位服务、起降区及乘客。课堂情景假定起降区受控，天气与备降点已核验。批准的运行规范、通信验证记录和系统配置文件决定真实边界。<a href="#r1">[1]</a><a href="#r2">[2]</a><a href="#r3">[3]</a></p>
+<div class="flow"><div>地面运行员<br><b>放行、监视、干预</b></div><div>通信链路与机载飞控<br><b>确认、执行、退化</b></div><div>场站与起降区<br><b>净空、告警、应急</b></div></div>
+<p>地面应知道状态是否新鲜、正在由哪段自动逻辑控制、应急轨迹是否可用。机上则须按经过验证的状态机处理地面指令。若主链路覆盖不足或地面画面冻结，指令的确认、接收、实施和回报可能出现分歧。2026 年民航局 AC-92-FS-002 为运行控制系统管理提供查证入口，产品层仍按本型号专用条件核对。<a href="#r1">[1]</a><a href="#r4">[4]</a></p></div></section><section id="hazards" class="band"><div class="wrap section"><h2>危害与验证矩阵</h2><p>损失定义 L1 为乘员或地面人员伤亡，L2 为航空器或设施毁损，L3 为航迹越界和运行中断。按可信最坏后果列出六类高优先风险。缺少经审计暴露量与条件概率，不给出量化危险等级或事故率。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table><thead><tr><th scope="col">危害</th><th scope="col">安全要求与责任</th><th scope="col">最小验证与通过条件</th></tr></thead><tbody>
+<tr><th scope="row">H1 · C2 中断或冻结</th><td><b>E-01</b> 区分短时抖动、超时、状态陈旧。在正常指令不可信时进入按航段预定的退化策略。机载与运行控制团队。</td><td>注入丢包、重连、旧回报和间歇链路。记录状态年龄和模式，确认旧指令不会因重连重新执行。</td></tr>
+<tr><th scope="row">H2 · 位置错误或越界</th><td><b>E-02</b> 对定位可信度、地图有效性及航线版本进行独立校验。飞控与导航团队。</td><td>在仿真和硬件在环注入位置偏置与地图过期，记录越界、告警时刻和退化轨迹，必须满足场景预定的安全边界。</td></tr>
+<tr><th scope="row">H3 · 失去升力或电能</th><td><b>E-03</b> 验证多路能源、推进和控制失效后的可用能力，同时检查共用配电、装配与热暴露。动力与飞控团队。</td><td>电源、转速和姿态联合试验。对推进失效叠加低电、热降额的场景记录剩余功率、控制饱和与着陆性能。</td></tr>
+<tr><th scope="row">H4 · 落区侵入与误放行</th><td><b>E-04</b> 地面监视和机载状态一致才授权进入相应着陆阶段。场站及运行员。</td><td>演练人员跨入、异物、落区视频停更和信息矛盾。未清场的规定用例中，着陆放行次数应为零。</td></tr>
+<tr><th scope="row">H5 · 热事件与人员滞留</th><td><b>E-05</b> 隔离充电状态、限制热传播并保持乘客撤离路径。电池、场站及应急团队。</td><td>做安装状态的热与烟气验证，演练落地断能、应急疏散和救援接续。核对时限来自批准计划。<a href="#r7">[7]</a></td></tr>
+<tr><th scope="row">H6 · 运行员过载及配置错误</th><td><b>E-06</b> 多机告警时仍有明确控制权限和正确目标标识，运行站、机载与航线版本应可追溯。运行与构型团队。</td><td>模拟多机同时异常和交接换班，记录错机干预率、告警处置时间、版本拦截。错发关键指令的规定用例中，应全部拦截。</td></tr>
+</tbody></table></div></div></section><section id="stpa" class=""><div class="wrap section"><h2>STPA 与故障树</h2><h3>以“继续原航线”为控制动作</h3><div class="cards"><article><h3>发错或漏发</h3><p>落区占用仍执行原航线会造成危险。链路短暂中断却未提供本机可用的预定退化动作，也可能让飞机停在不可接受的状态。E-01、E-04。</p></article><article><h3>太迟或持续太久</h3><p>权限切换后仍使用原席位的过期授权，或重连时把旧指令当新命令。用唯一任务标识、命令状态回执和人工确认约束状态迁移。E-01、E-06。<a href="#r5">[5]</a></p></article></div>
+<p>选取顶事件“进入未确认净空的落区”。一条代表性路径为落区显示陈旧，且机载或地面的独立落区确认也未阻止下降。共用定位、同一云端服务或同一场站输入能同时破坏两道屏障。需盘点共享依赖并做组合试验，避免把条件相关的故障概率直接相乘。<a href="#r6">[6]</a></p></div></section><section id="model" class="band"><div class="wrap section"><h2>复算告警时序</h2><p>为了展示为什么地面视频“看起来正常”仍可能过时，设某受控模拟场景的危险演化窗口为 4.0 s。模型比较状态异常发现、决策及动作生效时间之和与该窗口。默认参数为教学假设，既非 EH216-S 实测延迟，也不是实际飞行限制。</p><form class="calc" data-kind="ehtime" aria-label="课堂计算模型"><fieldset><legend>模型输入</legend>
+<label for="in-d" title="范围 0–10，步长 0.1">异常发现延迟 <b>秒</b><input id="in-d" name="d" type="number" value="0.8" min="0" max="10" step="0.1" required></label><label for="in-p" title="范围 0–10，步长 0.1">决策延迟 <b>秒</b><input id="in-p" name="p" type="number" value="1.1" min="0" max="10" step="0.1" required></label><label for="in-x" title="范围 0–10，步长 0.1">动作生效延迟 <b>秒</b><input id="in-x" name="x" type="number" value="0.9" min="0" max="10" step="0.1" required></label><button type="reset">恢复示例</button></fieldset>
+<dl aria-live="polite"><div><dt>总响应时间 / 秒</dt><dd><output data-output="t">2.8</output></dd></div><div><dt>剩余时间 / 秒</dt><dd><output data-output="m">1.2</output></dd></div><div class="message"></div></dl></form>
+<p class="formula">课堂时间余量＝4.0 s −（发现延迟＋决策延迟＋动作生效延迟）。</p><p>动态联动测试应改变窗口，并使用占用事件时间戳统一计时。若三项延迟彼此相关，应测实际组合分布和尾部时间。余量为负时，仅靠人在环无法支持该教学场景，应研究提前发现、缩小允许范围或经过验证的机载处理。</p></div></section><section id="case" class=""><div class="wrap section"><h2>运行中的安全论证</h2><p>顶层主张是“仅在给定构型与运行条件下，飞机有能力安全完成任务或按预定方式退出”。分为 E-01/E-02 控制信任、E-03/E-05 物理隔离和 E-04/E-06 运行组织三个子主张。分别要求有故障注入记录、独立性和热试验、场站演练和人员训练证据。</p><p>生命周期管理要记录飞控与地面软件版本、航线版本、每项指令及回执、传感器与电池序号。按任务数量报告链路中断、异常复飞、热预警、误告警，并用风险评审决定回归验证和运行范围是否调整。专用条件与 OC 能证明存在设计及运营评估，本报告没有取得机载和运行站符合性记录，因此给出验证提案。<a href="#r1">[1]</a><a href="#r8">[8]</a></p></div></section>
+<section id="sources"><div class="wrap section"><h2>证据与参考资料</h2><p>课程框架为张玉新《飞行汽车技术基础》（吉林大学，2026）第五章第 85–88 页的 V 模型、整机危害分析及分层验证方法。公开资料核查截点为 2026 年 11 月 26 日。局方文件用于查证许可和审定条件，企业材料用于构型和里程碑，计算采用正文明确列出的假设。</p><ol class="biblio"><li id="r1"><a href="https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/BZGF/ZYTJHHM/202202/P020220222611863596239.pdf">民航局 EH216-S 专用条件，系统、数据链与地面控制站</a></li><li id="r2"><a href="https://www.ehang.com/ehang216s/">亿航 EH216-S 产品页及运行监控说明</a></li><li id="r3"><a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202401/t20240103_222566.html">CCAR-92 运行安全管理规则</a></li><li id="r4"><a href="https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/GFXWJ/202602/t20260202_229945.html">民航局 AC-92-FS-002，基于计算机的运行控制系统</a></li><li id="r5"><a href="https://psas.scripts.mit.edu/home/get_file1.php?name=STPA_Handbook.pdf">Leveson、Thomas，STPA Handbook</a></li><li id="r6"><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23_1309-1E.pdf">FAA 安全评估与共因分析方法参考</a></li><li id="r7"><a href="https://www.easa.europa.eu/en/downloads/136701/en">EASA 电池热传播试验方法对照</a></li><li id="r8"><a href="https://www.ehang.com/cn/news/1195.html">亿航首批相关运营合格证公告</a></li></ol></div></section></main>
+<footer><div class="wrap foot"><span>EH216-S · 飞行汽车技术基础 · 课程作业二</span><a href="#main">返回页首</a></div></footer>
+<script>"use strict";
+const form = document.querySelector(".calc");
+const inputs = Array.from(form.querySelectorAll("input"));
+const language = "zh-CN";
+const display = (value, digits = 0) => value === null ? "—" : new Intl.NumberFormat(language,{
+  minimumFractionDigits:digits,maximumFractionDigits:digits
+}).format(value);
+
+function compute(v) {
+  switch (form.dataset.kind) {
+    case "ehmarket": {
+      const q = 1600 * v.a / 100;
+      const n = q * 2 * v.s / 100;
+      const cost = 360000 + 130 * q;
+      return {values:{q:[q,1],n:[n,1],u:[n ? cost/n : null,1],m:[v.p*n-cost]},
+        message:n === 0 ? "没有完成的载客人次，单位客位成本无定义。" : "成本与结余均为示例模型结果。"};
+    }
+    case "ehtime": {
+      const t = v.d + v.p + v.x;
+      return {values:{t:[t,1],m:[4-t,1]},message:t > 4 ? "教学场景超出时间预算。" : "教学场景未超出时间预算。"};
+    }
+    case "jobenergy": {
+      const p = 2200 * 9.80665 * (200/3.6) / (1000 * 0.8 * v.l);
+      const e = 430 * 4/60 + 300 * 2/60 + p * v.d/200;
+      return {values:{p:[p,1],e:[e,1],b:[e/(0.9*(1-v.r/100)),1],k:[e/v.d,2]},message:"基于简化分段功率；未计入排队、风和热降额。"};
+    }
+    case "jobtilt": {
+      const n = (1-v.f/100)/Math.cos(v.t*Math.PI/180);
+      const m = v.a-n;
+      return {values:{n:[n,3],m:[m,3]},message:m < 0 ? "教学参数下竖向支撑不足。" : "教学参数下静态竖向支撑足够；未评估姿态力矩。"};
+    }
+  }
+}
+
+function render() {
+  const output = Array.from(form.querySelectorAll("output"));
+  for (const input of inputs) input.setAttribute("aria-invalid",String(!input.validity.valid));
+  if (inputs.some(input => !input.validity.valid)) {
+    for (const item of output) item.textContent = "—";
+    form.querySelector(".message").textContent = "请按输入框标示的范围和步长填数。";
+    return;
+  }
+  const object = Object.fromEntries(inputs.map(input => [input.name,input.valueAsNumber]));
+  const result = compute(object);
+  for (const item of output) item.textContent = display(...result.values[item.dataset.output]);
+  form.querySelector(".message").textContent = result.message;
+}
+form.addEventListener("input",render);
+form.addEventListener("reset",()=>queueMicrotask(render));
+form.addEventListener("submit",event=>event.preventDefault());
+render();
+</script></body></html>
